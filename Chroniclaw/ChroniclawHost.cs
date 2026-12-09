@@ -27,7 +27,7 @@ namespace Chroniclaw
         // 1×1 纯色纹理做底，border=0，Unity 会直接拉伸填满；不用外部素材，避免路径依赖。
         Texture2D _texOn, _texOff, _texHover, _texCard, _texCardOn, _texSubOn, _texSep, _texPanel;
         GUIStyle _navOn, _navOff, _subOn, _subOff, _chip, _card, _cardDim, _sep, _h2, _meta, _kvKey, _kvVal, _title, _field;
-        GUIStyle _setBtn, _toggle, _clawText, _langBtn;
+        GUIStyle _setBtn, _toggle, _clawText, _langBtn, _closeBtn;
         Texture2D _crab;               // 执笔蟹（Mods/Chroniclaw/crab.png），缺失就退回 icon.png
         Texture2D _crabSmall;          // 小尺寸剪影版（crab_small.png）
         int _fs = 14;                  // 当前字号（EnsureStyles 每帧刷新，行高都按它算）
@@ -415,7 +415,8 @@ namespace Chroniclaw
             {
                 Font prev = GUI.skin.font;
                 if (_font != null) GUI.skin.font = _font;
-                _rect = GUILayout.Window(0x0C1A, _rect, DrawWindow, I18n.T(" Chroniclaw 史钳 · 世界编年史 "));
+                // 标题留空：标题栏由 DrawWindow 自绘（配色统一 + 右上角 X），见 §21
+                _rect = GUILayout.Window(0x0C1A, _rect, DrawWindow, "");
                 GUI.skin.font = prev;
 
                 // 兜底：OnGUI 的 ScrollWheel 事件（有些输入路径下 Input.mouseScrollDelta 会滞后一帧）
@@ -594,14 +595,17 @@ namespace Chroniclaw
                 // 任何语言的玩家都能认出这是语言切换（不用认识「中」字）。
                 if (_langBtn == null)
                 {
-                    _langBtn = new GUIStyle(GUI.skin.button);
-                    _langBtn.fontSize = Mathf.Max(11, _fs - 1);
+                    EnsureStyles();   // 复用书页按钮配色，视觉统一（木色圆角）
+                    _langBtn = new GUIStyle(_setBtn);
+                    _langBtn.fontSize = Mathf.Max(11, _fs - 2);
                     _langBtn.fontStyle = FontStyle.Bold;
+                    _langBtn.wordWrap = true;                     // 俄文 «Language: RU» 过长时换行
+                    _langBtn.alignment = TextAnchor.MiddleCenter;
+                    _langBtn.padding = new RectOffset(4, 4, 4, 4);
                     if (_font != null) _langBtn.font = _font;
-                    _langBtn.normal.textColor = new Color(0.95f, 0.91f, 0.82f);
-                    _langBtn.hover.textColor = Color.white;
                 }
-                Rect langR = new Rect(_btn.x - 4f, _btn.y + _btn.height + 8f, _btn.width + 8f, 30f);
+                // 加高按钮，让换行后的第二行也放得下
+                Rect langR = new Rect(_btn.x - 4f, _btn.y + _btn.height + 8f, _btn.width + 8f, 46f);
                 if (GUI.Button(langR, I18n.ToggleLabel, _langBtn))
                     I18n.Toggle();
             }
@@ -614,18 +618,32 @@ namespace Chroniclaw
         {
             EnsureStyles();
 
-            // 面板底色：盖掉 Unity 默认的蓝灰皮肤（标题栏留给引擎画，所以从 22 像素往下铺）
+            // 面板底色：从 y=0 铺满，连标题栏一起盖掉，让弹窗最上方配色也统一（原来是引擎蓝灰标题栏）
             try
             {
-                GUI.DrawTexture(new Rect(0f, 22f, _rect.width, _rect.height - 22f),
+                GUI.DrawTexture(new Rect(0f, 0f, _rect.width, _rect.height),
                                 _texPanel, ScaleMode.StretchToFill);
             }
             catch { }
 
+            // 自绘标题栏（引擎标题栏已留空并盖住）：品牌名 + 右上角 X
+            float tbH = 22f;
+            try
+            {
+                // 标题文字
+                Rect titleR = new Rect(10f, 0f, _rect.width - 120f, tbH);
+                GUI.Label(titleR, I18n.T("Chroniclaw 史钳 · 世界编年史"), _h2);
+                // 右上角 X 关闭（绝对定位，压在最上层）
+                Rect xR = new Rect(_rect.width - 30f, 2f, 26f, tbH - 4f);
+                if (GUI.Button(xR, "✕", _closeBtn)) _show = false;
+            }
+            catch { }
+
+            GUILayout.Space(tbH);   // 给自绘标题栏留出垂直空间
             GUILayout.BeginVertical();
 
-            // 页眉：执笔蟹 + 卷名 / 记录线 + 收起按钮
-            GUILayout.BeginHorizontal(GUILayout.Height(RowH(16)));
+            // 页眉（替代引擎标题栏）：执笔蟹 + 书名/卷名 + 语言按钮 + X 关闭
+            GUILayout.BeginHorizontal(GUILayout.Height(RowH(18)));
             if (_crabSmall != null)
             {
                 float s = RowH(18);
@@ -637,13 +655,10 @@ namespace Chroniclaw
             L.Label("· " + (string.IsNullOrEmpty(GameBridge.WorldName) ? "未开卷" : GameBridge.WorldName),
                             _meta, GUILayout.ExpandWidth(false));
             GUILayout.FlexibleSpace();
-            // 语言切换：三语循环 ZH → EN → RU，国际通用代码
-            if (L.Button(I18n.Code.ToUpperInvariant(), _setBtn,
-                         GUILayout.Height(RowH(6)), GUILayout.Width(RowH(28))))
+            // 语言切换：三语循环，显示 "Language: XX"
+            if (L.Button(I18n.ToggleLabel, _setBtn,
+                         GUILayout.Height(RowH(10)), GUILayout.Width(RowH(80))))
                 I18n.Toggle();
-            GUILayout.Space(4);
-            if (L.Button("收起", _chip, GUILayout.Height(RowH(6)), GUILayout.Width(RowH(36))))
-                _show = false;
             GUILayout.EndHorizontal();
 
             L.Label("", _sep, GUILayout.Height(1));
@@ -804,6 +819,10 @@ namespace Chroniclaw
 
                 _setBtn = MakeBtn(_texOff, _texHover, new Color(0.90f, 0.86f, 0.76f), TextAnchor.MiddleCenter);
                 _setBtn.padding = new RectOffset(6, 6, 3, 3);
+                // X 关闭：与按钮同配色，但悬停偏红，一眼看出是关闭
+                _closeBtn = MakeBtn(_texOff, _texHover, new Color(0.95f, 0.91f, 0.82f), TextAnchor.MiddleCenter);
+                _closeBtn.fontStyle = FontStyle.Bold;
+                _closeBtn.padding = new RectOffset(0, 0, 0, 0);
                 _toggle = new GUIStyle(GUI.skin.toggle);
                 _toggle.normal.textColor = new Color(0.90f, 0.86f, 0.76f);
                 _toggle.hover.textColor = new Color(0.98f, 0.95f, 0.88f);
@@ -852,6 +871,10 @@ namespace Chroniclaw
             _card.fontSize = fs;
             _cardDim.fontSize = fs;
             if (_lineBtn != null) _lineBtn.fontSize = fs;
+            if (_langBtn != null) _langBtn.fontSize = Mathf.Max(11, fs - 2);
+            if (_closeBtn != null) _closeBtn.fontSize = Mathf.Max(11, fs);
+            // 自绘标题栏用的是 _h2，要保证有字号
+            _h2.fontSize = fs + 2;
         }
 
         // ---- 书页正文的渲染缓存（虚拟滚动） ----

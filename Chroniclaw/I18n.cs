@@ -30,10 +30,10 @@ namespace Chroniclaw
         {
             get { return Current == Lang.Zh ? "zh" : (Current == Lang.En ? "en" : "ru"); }
         }
-        /// <summary>切换按钮文字：三国语言各自用本国文字标注，外国人一眼能认出。</summary>
+        /// <summary>切换按钮文字：显式标 Language，避免外国人看不懂中文或只看到裸代码。</summary>
         internal static string ToggleLabel
         {
-            get { return Current == Lang.Zh ? "中文" : (Current == Lang.En ? "EN" : "RU"); }
+            get { return "Language: " + Code.ToUpperInvariant(); }
         }
 
         // ---------- 生命周期 ----------
@@ -154,7 +154,8 @@ namespace Chroniclaw
             A("四季", "Seasons", "Времена года"); A("全月名", "Full month", "Полное название"); A("关", "Off", "Выкл");
 
             // === 页眉与导航 ===
-            A("史 钳", "CHRONICLE", "ЛЕТОПИСЬ"); A("史钳", "Chronicle", "Летопись");
+            A("史 钳", "Chroniclaw", "Хроноклеш"); A("史钳", "Chroniclaw", "Хроноклеш");
+            A("Chroniclaw 史钳 · 世界编年史", "Chroniclaw · World Chronicle", "Хроноклеш · Мировая хроника");
             A("世界编年史", "World Chronicle", "Мировая хроника"); A("编年史", "Chronicle", "Хроника"); A("收起", "Hide", "Скрыть");
             A("世 界 史", "WORLD HISTORY", "ИСТОРИЯ МИРА"); A("神 鉴", "GAZETTEER", "СПРАВОЧНИК"); A("设 置", "SETTINGS", "НАСТРОЙКИ");
             A("王 国", "KINGDOMS", "КОРОЛЕВСТВА"); A("城 市", "CITIES", "ГОРОДА"); A("群 体", "GROUPS", "ГРУППЫ");
