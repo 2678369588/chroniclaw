@@ -1,0 +1,105 @@
+# Chroniclaw 史钳 · WorldBox 世界编年史 Mod
+
+> **这是游戏《WorldBox》（世界盒子）的 Mod，不是独立游戏。** 需要先拥有 WorldBox 本体并安装 NeoModLoader 才能使用。
+> **This is a mod for the game [WorldBox](https://store.steampowered.com/app/1206560/WorldBox/), not a standalone game.** It requires WorldBox and NeoModLoader.
+
+它把 WorldBox 世界里的变化写成一部可翻阅的中英双语编年史。
+It writes a WorldBox world's history into a browsable, bilingual (Chinese/English) chronicle book.
+
+![WorldBox Mod](https://img.shields.io/badge/WorldBox-Mod-orange)
+![Game Version](https://img.shields.io/badge/game-0.51.2-orange)
+![Unity](https://img.shields.io/badge/Unity-2022.3.60f1-blue)
+![Loader](https://img.shields.io/badge/loader-NeoModLoader-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+---
+
+## 简介 / About
+
+史钳挂在 [NeoModLoader](https://github.com/WorldBoxOpenMods/ModLoader) 上，把游戏里的王国兴亡、
+王位更替、战争外交、城市建毁、法则、神力、灾变、神之编辑等变化，按年月写成分卷编年史。
+游戏内按 **F9** 打开书页，可翻阅、检索、点击条目跳转到地图上的位置。
+
+Chroniclaw records a WorldBox world as a structured chronicle — kingdoms rising and falling,
+successions, wars, cities, world laws, god powers, disasters and divine edits — written volume
+by volume. Press **F9** in game to open the book; entries are searchable and clickable to jump
+the camera to the recorded location.
+
+### 设计哲学 / Design principles
+
+- **不丢的承诺**：补录装 Mod 之前的历史；缺卷留说明；崩溃后从 WAL 恢复。
+- **不回改**：`events.jsonl` 一旦落盘永不改写；语言切换只影响显示与导出。
+- **显示层翻译**：中文是唯一原始语言，英文在书页/神鉴/设置/导出时即时翻译。
+
+- **Never lose history**: backfill old events, annotate gaps, recover from WAL after crashes.
+- **Never rewrite**: `events.jsonl` is append-only; changing language never touches stored data.
+- **Display-time translation**: Chinese is the canonical language; English is rendered on the fly.
+
+---
+
+## 功能 / Features
+
+| 功能 | Feature |
+|---|---|
+| 分卷编年史（按纪元/百年，长纪元拆卷） | Volumes by era/century, with splitting |
+| 首次补录 + 缺卷说明 | First-time backfill + gap annotations |
+| 结构化事件（实体 ID / 坐标 / 模板） | Structured events (entity id / coords / template) |
+| 搜索 + 点条目跳地图 | Search and jump-to-location |
+| 神鉴（王国/城市/群体/人物志） | Gazetteer with biographies |
+| 五组设置，全局 + 本世界两级 | 41 settings in 5 groups, two scopes |
+| 归档 / 抹除（三步）/ 导出 md·txt·jsonl | Archive / three-step erase / export |
+| WAL + 异步刷写 + 崩溃恢复 | WAL, async flushing, crash recovery |
+| 百年快照 + 千年索引 | Century snapshots + millennium index |
+| **中英双语，页眉一键切换** | **Chinese/English, one-click toggle in the header** |
+
+---
+
+## 双语 / Bilingual support
+
+书页页眉右上角常驻一个 **中 / EN** 按钮，点击即切换，语言状态存于 `Chroniclaws/lang.txt`。
+
+- 中文模式：书页、神鉴、设置、状态栏与导出文件均为中文。
+- 英文模式：全部界面文案、事件正文、月份、设置项与导出文件均为英文。
+- **磁盘上的 `events.jsonl` 与卷册始终保持中文原文**，切换语言不会改写任何历史记录。
+
+The **中 / EN** button in the top-right of the book header toggles languages instantly.
+The choice is persisted to `Chroniclaws/lang.txt`. Stored history is never rewritten.
+
+---
+
+## 安装 / Installation
+
+1. 安装 [NeoModLoader](https://github.com/WorldBoxOpenMods/ModLoader/releases/latest)。
+2. 把 `Chroniclaw/` 目录复制到 `WorldBox/worldbox_Data/StreamingAssets/mods/`（或按 NML 要求的位置）。
+3. 启动游戏，进入世界后按 **F9** 打开编年史。
+
+详见 [INSTALL.md](Chroniclaw/INSTALL.md)。
+
+---
+
+## 构建 / Build
+
+```bash
+cd Chroniclaw
+dotnet build Chroniclaw.csproj -c Release
+cp bin/Release/Chroniclaw.dll <WorldBox>/Mods/Chroniclaw/
+```
+
+Requires .NET SDK targeting **.NET Framework 4.8**, C# 7.3.
+编译后必须**完全退出游戏再启动**，NML 只在启动时加载 DLL。
+
+---
+
+## 项目结构 / Structure
+
+```
+Chroniclaw/        Mod C# source (GameBridge = reflection layer, I18n = translation, UI = GUI wrapper)
+mod-tools/         Python tooling (audit, self-check, automation, string extraction)
+docs/              Design document and handover notes
+```
+
+---
+
+## 环境 / Environment
+
+WorldBox 0.51.2 / Unity 2022.3.60f1 / NeoModLoader

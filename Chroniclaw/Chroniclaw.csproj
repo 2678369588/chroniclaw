@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>Chroniclaw</AssemblyName>
+    <RootNamespace>Chroniclaw</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <!-- 工程位于 .workbuddy\mod，向上两级即游戏根目录 -->
+    <WB>$(MSBuildThisFileDirectory)..\..\</WB>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="_check\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Unity 核心程序集（游戏自带） -->
+    <Reference Include="$(WB)worldbox_Data\Managed\UnityEngine*.dll">
+      <Private>false</Private>
+    </Reference>
+    <!-- NeoModLoader（需先安装 NML；两处常见路径任一存在即可） -->
+    <Reference Include="NeoModLoader" Condition="Exists('$(WB)worldbox_Data\StreamingAssets\mods\NeoModLoader.dll')">
+      <HintPath>$(WB)worldbox_Data\StreamingAssets\mods\NeoModLoader.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NeoModLoader" Condition="Exists('$(MSBuildThisFileDirectory)_check\lib\NeoModLoader.dll')">
+      <HintPath>$(MSBuildThisFileDirectory)_check\lib\NeoModLoader.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NeoModLoader" Condition="Exists('$(WB)Mods\NML\NeoModLoader.dll')">
+      <HintPath>$(WB)Mods\NML\NeoModLoader.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="Hint" BeforeTargets="Build" Condition="!Exists('$(WB)worldbox_Data\StreamingAssets\mods\NeoModLoader.dll') And !Exists('$(MSBuildThisFileDirectory)_check\lib\NeoModLoader.dll') And !Exists('$(WB)Mods\NML\NeoModLoader.dll')">
+    <Warning Text="未找到 NeoModLoader.dll。请先安装 NML（见 INSTALL.md），否则 BasicMod 编译不过。" />
+  </Target>
+
+</Project>
