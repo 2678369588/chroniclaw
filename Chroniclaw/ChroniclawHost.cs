@@ -27,7 +27,7 @@ namespace Chroniclaw
         // 1×1 纯色纹理做底，border=0，Unity 会直接拉伸填满；不用外部素材，避免路径依赖。
         Texture2D _texOn, _texOff, _texHover, _texCard, _texCardOn, _texSubOn, _texSep, _texPanel;
         GUIStyle _navOn, _navOff, _subOn, _subOff, _chip, _card, _cardDim, _sep, _h2, _meta, _kvKey, _kvVal, _title, _field;
-        GUIStyle _setBtn, _toggle, _clawText;
+        GUIStyle _setBtn, _toggle, _clawText, _langBtn;
         Texture2D _crab;               // 执笔蟹（Mods/Chroniclaw/crab.png），缺失就退回 icon.png
         Texture2D _crabSmall;          // 小尺寸剪影版（crab_small.png）
         int _fs = 14;                  // 当前字号（EnsureStyles 每帧刷新，行高都按它算）
@@ -440,8 +440,11 @@ namespace Chroniclaw
             if (_btn.x < 0f || _btn.y < 0f)
                 _btn = new Rect(22f, Screen.height * 0.5f - 58f, 86f, 116f);
 
+            // 外文（英文/俄文）比中文长 2-3 倍，窗口给宽一点，避免设置页/神鉴文字溢出
+            float minW = I18n.Current == I18n.Lang.Zh ? 600f : 770f;
             if (_rect.x < 0f || _rect.y < 0f)
-                _rect = new Rect(Screen.width - 620f, 72f, 600f, 700f);
+                _rect = new Rect(Screen.width - minW - 20f, 72f, minW, 700f);
+            if (_rect.width < minW) _rect.width = minW;   // 旧 ui.json 的窄窗口自动撑宽
 
             // 旧 ui.json 存的是 54×68，升级后自动撑到能放下蟹+字
             _btn.width = Mathf.Max(_btn.width, 86f);
@@ -586,6 +589,21 @@ namespace Chroniclaw
 
                 L.GuiLabel(new Rect(_btn.x - 10f, _btn.y - 19f, _btn.width + 20f, 18f),
                           Chronicler.Recorded + " 条", _meta);
+
+                // 语言切换：入口按钮正下方，常驻显眼。用国际通用语言代码 ZH/EN/RU，
+                // 任何语言的玩家都能认出这是语言切换（不用认识「中」字）。
+                if (_langBtn == null)
+                {
+                    _langBtn = new GUIStyle(GUI.skin.button);
+                    _langBtn.fontSize = Mathf.Max(11, _fs - 1);
+                    _langBtn.fontStyle = FontStyle.Bold;
+                    if (_font != null) _langBtn.font = _font;
+                    _langBtn.normal.textColor = new Color(0.95f, 0.91f, 0.82f);
+                    _langBtn.hover.textColor = Color.white;
+                }
+                Rect langR = new Rect(_btn.x - 4f, _btn.y + _btn.height + 8f, _btn.width + 8f, 30f);
+                if (GUI.Button(langR, I18n.ToggleLabel, _langBtn))
+                    I18n.Toggle();
             }
             catch { }
         }
@@ -619,8 +637,8 @@ namespace Chroniclaw
             L.Label("· " + (string.IsNullOrEmpty(GameBridge.WorldName) ? "未开卷" : GameBridge.WorldName),
                             _meta, GUILayout.ExpandWidth(false));
             GUILayout.FlexibleSpace();
-            // 语言切换：页眉最显眼处，常驻，点击即中英互切并落盘
-            if (L.Button(I18n.English ? "EN" : "中", _setBtn,
+            // 语言切换：三语循环 ZH → EN → RU，国际通用代码
+            if (L.Button(I18n.Code.ToUpperInvariant(), _setBtn,
                          GUILayout.Height(RowH(6)), GUILayout.Width(RowH(28))))
                 I18n.Toggle();
             GUILayout.Space(4);
@@ -651,6 +669,12 @@ namespace Chroniclaw
 
         // 行高一律按字号算：写死 19/24 时把设置里的字号调大就会把字裁掉一半。
         float RowH(float extra) { return _fs + extra; }
+
+        /// <summary>设置项标签宽度：外文比中文长得多，给足空间否则文字被裁/溢出。</summary>
+        float LabelW(float zhUnits)
+        {
+            return I18n.Current == I18n.Lang.Zh ? _fs * zhUnits : _fs * (zhUnits + 7f);
+        }
 
         static Texture2D SolidTex(Color c)
         {
@@ -855,14 +879,18 @@ namespace Chroniclaw
             // 检索栏：「按名查」=匹配名字快照与正文。结果区固定 6 行（没有结果就画空按钮），
             // 这样 Layout 与 Repaint 的控件序列永远一致，不会触发 IMGUI 的 control 计数错误。
             GUILayout.BeginHorizontal(GUILayout.Height(RowH(8)));
-            L.Label("查", GUILayout.Width(16));
-            string typed = GUILayout.TextField(_search, _field, GUILayout.Height(RowH(6)));
+            // 外语模式标签更长，宽度随语言给，避免挤掉输入框（英文下「查/Clear」曾把输入框挤没）
+            float findW = I18n.Current == I18n.Lang.Zh ? 16f : _fs * 3.4f;
+            float clearW = I18n.Current == I18n.Lang.Zh ? _fs * 2.4f : _fs * 4.2f;
+            L.Label("查", GUILayout.Width(findW));
+            string typed = GUILayout.TextField(_search, _field,
+                               GUILayout.MinWidth(_fs * 8f), GUILayout.Height(RowH(6)));
             if (typed != _search)
             {
                 _search = typed;
                 _visCount = -1;           // 下次 Layout 重建正文索引；不清 _drawFrom（同帧一致性）
             }
-            if (L.Button("清", _chip, GUILayout.Width(_fs * 2.4f), GUILayout.Height(RowH(6))))
+            if (L.Button("清", _chip, GUILayout.Width(clearW), GUILayout.Height(RowH(6))))
             {
                 _search = "";
                 _visCount = -1;
@@ -1577,7 +1605,10 @@ namespace Chroniclaw
         {
             GUILayout.BeginHorizontal();
 
-            float cfgW = Mathf.Max(104f, _fs * 7.4f);
+            // 外文分类名（如 Interface & chronicler）远长于中文，左栏加宽
+            float cfgW = I18n.Current == I18n.Lang.Zh
+                ? Mathf.Max(104f, _fs * 7.4f)
+                : Mathf.Max(182f, _fs * 13f);
             GUILayout.BeginVertical(GUILayout.Width(cfgW));
             for (int i = 0; i < Chronicler.CfgGroupNames.Length; i++)
             {
@@ -1588,6 +1619,7 @@ namespace Chroniclaw
                     _cfgGroup = i;
             }
             GUILayout.EndVertical();
+            GUILayout.Space(8f);   // 左右栏间隔，避免外文长标签压到右栏
 
             GUILayout.BeginVertical();
             _scrollBody = GUILayout.BeginScrollView(_scrollBody, GUILayout.ExpandHeight(true));
@@ -1632,7 +1664,7 @@ namespace Chroniclaw
                 }
                 else if (d.Kind == Chronicler.CfgKind.Int)
                 {
-                    L.Label(d.Label + "：" + Chronicler.CfgInt(d.Key), _meta, GUILayout.Width(_fs * 13f));
+                    L.Label(d.Label + "：" + Chronicler.CfgInt(d.Key), _meta, GUILayout.Width(LabelW(13f)));
                     if (L.Button("−", _setBtn, GUILayout.Width(30), GUILayout.Height(RowH(6))))
                         Chronicler.SetCfg(d.Key, (Chronicler.CfgInt(d.Key) - 1).ToString(), false);
                     if (L.Button("＋", _setBtn, GUILayout.Width(30), GUILayout.Height(RowH(6))))
@@ -1640,20 +1672,20 @@ namespace Chroniclaw
                 }
                 else if (d.Key == "archive_manage")
                 {
-                    L.Label("编年史管理：", _meta, GUILayout.Width(_fs * 13f));
+                    L.Label("编年史管理：", _meta, GUILayout.Width(LabelW(13f)));
                     if (L.Button("导出", _setBtn, GUILayout.Width(60), GUILayout.Height(RowH(8)))) Chronicler.ExportCurrent();
                     if (L.Button("归档", _setBtn, GUILayout.Width(60), GUILayout.Height(RowH(8)))) Chronicler.ArchiveCurrent();
                     if (L.Button(Chronicler.DiscardHint(), _setBtn, GUILayout.Width(110), GUILayout.Height(RowH(8)))) Chronicler.DiscardCurrent();
                 }
                 else if (d.Options != null && d.Options.Length > 0)
                 {
-                    if (L.Button(d.Label + "：" + Chronicler.CfgText(d.Key) + "（点一下换）", _setBtn, GUILayout.Width(_fs * 15f), GUILayout.Height(RowH(8))))
+                    if (L.Button(d.Label + "：" + Chronicler.CfgText(d.Key) + "（点一下换）", _setBtn, GUILayout.Width(LabelW(15f)), GUILayout.Height(RowH(8))))
                     {
                         string scope;
                         Chronicler.CfgOptionNext(d.Key, out scope);
                     }
                 }
-                else L.Label(d.Label + "：" + Chronicler.CfgText(d.Key), _meta, GUILayout.Width(_fs * 15f));
+                else L.Label(d.Label + "：" + Chronicler.CfgText(d.Key), _meta, GUILayout.Width(LabelW(15f)));
                 if (L.Button(ScopeMark(d.Key), _setBtn, GUILayout.Width(34), GUILayout.Height(RowH(6)))) Chronicler.ToggleCfgScope(d.Key);
                 GUILayout.EndHorizontal();
             }

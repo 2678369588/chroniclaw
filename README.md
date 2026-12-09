@@ -50,20 +50,23 @@ the camera to the recorded location.
 | 归档 / 抹除（三步）/ 导出 md·txt·jsonl | Archive / three-step erase / export |
 | WAL + 异步刷写 + 崩溃恢复 | WAL, async flushing, crash recovery |
 | 百年快照 + 千年索引 | Century snapshots + millennium index |
-| **中英双语，页眉一键切换** | **Chinese/English, one-click toggle in the header** |
+| **三语（中 / EN / RU），一键切换** | **Three languages (Chinese / English / Russian), one-click toggle** |
 
 ---
 
-## 双语 / Bilingual support
+## 语言 / Languages
 
-书页页眉右上角常驻一个 **中 / EN** 按钮，点击即切换，语言状态存于 `Chroniclaws/lang.txt`。
+WorldBox 的作者 Maxim Karpenko 出生于俄罗斯，游戏原生支持俄语且俄语玩家众多，因此本 Mod 提供 **中文 / English / Русский** 三种语言。
 
-- 中文模式：书页、神鉴、设置、状态栏与导出文件均为中文。
-- 英文模式：全部界面文案、事件正文、月份、设置项与导出文件均为英文。
-- **磁盘上的 `events.jsonl` 与卷册始终保持中文原文**，切换语言不会改写任何历史记录。
+游戏左侧「史钳」入口按钮下方有一个常驻的 **ZH / EN / RU** 按钮（书页页眉右上角也有一个），点击即按顺序循环切换，语言状态存于 `Chroniclaws/lang.txt`。用国际通用语言代码标注，任何语言的玩家都能一眼认出。
 
-The **中 / EN** button in the top-right of the book header toggles languages instantly.
-The choice is persisted to `Chroniclaws/lang.txt`. Stored history is never rewritten.
+- 每种语言都覆盖全部界面文案、事件正文、月份、设置项、状态栏与导出文件。
+- **磁盘上的 `events.jsonl` 与卷册始终保持中文原文**，切换语言绝不改写任何历史记录。
+- 外文模式下窗口与面板自动加宽，避免长文本溢出。
+
+WorldBox's creator Maxim Karpenko is Russian-born and the game natively supports Russian with a large Russian player base, so this mod ships with **Chinese / English / Russian**.
+
+A persistent **ZH / EN / RU** button sits below the chronicle launcher on the left (and in the book header); clicking cycles the language, saved to `Chroniclaws/lang.txt`. Language codes are universal, so players of any language can find it. Stored history is never rewritten, and panels auto-widen in foreign-language modes to prevent text overflow.
 
 ---
 
