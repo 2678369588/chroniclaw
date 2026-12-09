@@ -6,7 +6,7 @@
 它把 WorldBox 世界里的变化写成一部可翻阅的三语编年史。
 It writes a WorldBox world's history into a browsable trilingual chronicle book.
 
-**名称 / Name**：中文「史钳」· English "Chroniclaw" · Русский "Хроноклеш"
+**名称 / Name**：中文「史钳」· English "Chroniclaw"（chronicle + claw）· Русский "Хроноклеш"
 
 ![WorldBox Mod](https://img.shields.io/badge/WorldBox-Mod-orange)
 ![Game Version](https://img.shields.io/badge/game-0.51.2-orange)
@@ -16,9 +16,40 @@ It writes a WorldBox world's history into a browsable trilingual chronicle book.
 
 ---
 
+## 名字 / The name
+
+**Chroniclaw 不是 "chronic law"（编年法 / 慢性法）。** 它是 **chronicle**（编年史）
+和 **claw**（蟹钳）的合成词，两个词共用中间的 `cl`：
+
+| 拆解 | 结果 |
+|---|---|
+| `chroni·cl·e`（编年史）+ `cl·aw`（蟹钳），共用 `cl` | **Chroniclaw** |
+
+执笔的蟹用钳夹着笔写字——「编年史」与「蟹钳」本来就是同一个动作。三种语言是同一套构词逻辑：
+
+| 语言 | 名字 | 拆解 |
+|---|---|---|
+| 中文 | **史钳** | 史（史官、历史）+ 钳（蟹钳，夹笔而书）；又与「史前」同音 |
+| English | **Chroniclaw** | chronicle + claw，共用 `cl` |
+| Русский | **Хроноклеш** | хроно-（时间）+ клешня（蟹螯、钳子） |
+
+之所以读起来像 "chronic law"，是因为 `claw` 里正好嵌着 `law`。正式名称因此始终带着副题
+`Chroniclaw · World Chronicle`——"World Chronicle" 本身就把「律法」的读法排除掉了。
+
+> **Chroniclaw is not "chronic law".** It is **chronicle + claw**, the two words overlapping
+> on `cl`: `chroni·cl·e` + `cl·aw`. A crab writing history holds the brush in its claw, so
+> "chronicle" and "claw" describe the same gesture. The full name always carries the subtitle
+> `Chroniclaw · World Chronicle`, which rules out the legal reading on its own.
+>
+> The same construction holds in all three languages: 史钳 = 史 (history) + 钳 (pincer);
+> Хроноклеш = хроно- (time) + клешня (crab claw).
+
+---
+
 ## 简介 / About
 
-史钳挂在 [NeoModLoader](https://github.com/WorldBoxOpenMods/ModLoader) 上，把游戏里的王国兴亡、
+史钳（**Chroniclaw**，即 **chronicle + claw** —— 编年史与蟹钳）挂在
+[NeoModLoader](https://github.com/WorldBoxOpenMods/ModLoader) 上，把游戏里的王国兴亡、
 王位更替、战争外交、城市建毁、法则、神力、灾变、神之编辑等变化，按年月写成分卷编年史。
 游戏内按 **F9** 打开书页，可翻阅、检索、点击条目跳转到地图上的位置。
 
