@@ -18,12 +18,13 @@ It writes a WorldBox world's history into a browsable trilingual chronicle book.
 
 ## 名字 / The name
 
-**Chroniclaw 不是 "chronic law"（编年法 / 慢性法）。** 它是 **chronicle**（编年史）
+**Chroniclaw 不是 "chronic law"（「编年法」）。** 它是 **chronicle**（编年史）
 和 **claw**（蟹钳）的合成词，两个词共用中间的 `cl`：
 
-| 拆解 | 结果 |
-|---|---|
-| `chroni·cl·e`（编年史）+ `cl·aw`（蟹钳），共用 `cl` | **Chroniclaw** |
+```
+chroni·cl·e  +  cl·aw   →   Chroniclaw
+   编年史         蟹钳
+```
 
 执笔的蟹用钳夹着笔写字——「编年史」与「蟹钳」本来就是同一个动作。三种语言是同一套构词逻辑：
 
@@ -33,7 +34,7 @@ It writes a WorldBox world's history into a browsable trilingual chronicle book.
 | English | **Chroniclaw** | chronicle + claw，共用 `cl` |
 | Русский | **Хроноклеш** | хроно-（时间）+ клешня（蟹螯、钳子） |
 
-之所以读起来像 "chronic law"，是因为 `claw` 里正好嵌着 `law`。正式名称因此始终带着副题
+之所以读起来像 "chronic law"，是因为 `claw` 里正好嵌着 `law`。正式名称始终带着副题
 `Chroniclaw · World Chronicle`——"World Chronicle" 本身就把「律法」的读法排除掉了。
 
 > **Chroniclaw is not "chronic law".** It is **chronicle + claw**, the two words overlapping
