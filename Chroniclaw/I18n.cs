@@ -11,6 +11,7 @@ namespace Chroniclaw
     /// 外语只在「显示与导出」时由本类即时翻译出来。
     /// WorldBox 作者 Maxim Karpenko 是俄罗斯出生，游戏原生支持俄语且俄语玩家众多，故加俄语。
     /// 语言状态存在 Chroniclaws/lang.txt（zh / en / ru），与设置系统解耦。
+    /// 首次运行（没有 lang.txt）时跟随游戏自身语言自动判定；之后一律以文件为准，不再自动改。
     /// </summary>
     internal static class I18n
     {
@@ -43,18 +44,65 @@ namespace Chroniclaw
             if (_loaded) return;
             _loaded = true;
             BuildMap();
+
+            // 1) 已有 lang.txt：以玩家上次的选择为准，之后永不自动改动
+            bool fromFile = false;
             try
             {
                 string p = Path();
                 if (File.Exists(p))
                 {
                     string s = File.ReadAllText(p, Encoding.UTF8).Trim().ToLowerInvariant();
-                    if (s == "en" || s == "english") Current = Lang.En;
-                    else if (s == "ru" || s == "russian" || s == "русский") Current = Lang.Ru;
-                    else Current = Lang.Zh;
+                    if (s == "en" || s == "english") { Current = Lang.En; fromFile = true; }
+                    else if (s == "ru" || s == "russian" || s == "русский") { Current = Lang.Ru; fromFile = true; }
+                    else if (s == "zh" || s == "chinese" || s == "中文") { Current = Lang.Zh; fromFile = true; }
                 }
             }
             catch { }
+
+            if (fromFile) return;
+
+            // 2) 首次运行：跟随游戏自身语言。只有判定成功才落盘，
+            //    否则（世界尚未载入、本地化未就绪）本次先按英文显示，下次再试，避免误判写死。
+            bool ok;
+            Current = DetectFromGame(out ok);
+            if (ok) Save();
+            try
+            {
+                UnityEngine.Debug.Log("[Chroniclaw] 首次运行语言判定: " + Code + (ok ? " (已落盘)" : " (未判定，未落盘)"));
+            }
+            catch { }
+        }
+
+        /// <summary>
+        /// 采样游戏自身的本地化文本，按字符集判断当前游戏语言：
+        /// 汉字 → 中文；西里尔 → 俄文；其余（英/捷克/波兰等拉丁系）→ 英文。
+        /// 不依赖任何语言字段名，游戏换版本也不易失效。ok=false 表示没取到样本。
+        /// </summary>
+        static Lang DetectFromGame(out bool ok)
+        {
+            ok = false;
+            string[] probes = { "month_1", "month_2", "month_3" };
+            for (int i = 0; i < probes.Length; i++)
+            {
+                string s;
+                try { s = GameBridge.LocText(probes[i]); }
+                catch { continue; }
+                if (string.IsNullOrEmpty(s)) continue;
+                ok = true;
+                if (HasCjk(s)) return Lang.Zh;
+                if (HasCyrillic(s)) return Lang.Ru;
+                return Lang.En;
+            }
+            // 全部取不到：本次按英文显示（国际玩家占多数；中文玩家一眼认得 Language 按钮）
+            return Lang.En;
+        }
+
+        static bool HasCyrillic(string s)
+        {
+            for (int i = 0; i < s.Length; i++)
+                if (s[i] >= 0x0400 && s[i] <= 0x04FF) return true;
+            return false;
         }
 
         static string Path()
@@ -62,19 +110,23 @@ namespace Chroniclaw
             return string.IsNullOrEmpty(_root) ? null : System.IO.Path.Combine(_root, "lang.txt");
         }
 
-        internal static void Toggle()
+        /// <summary>把当前语言写入 lang.txt（原子性不作保证，失败静默）。</summary>
+        static void Save()
         {
-            Current = Current == Lang.Zh ? Lang.En : (Current == Lang.En ? Lang.Ru : Lang.Zh);
             try
             {
                 string p = Path();
-                if (p != null)
-                {
-                    Directory.CreateDirectory(System.IO.Path.GetDirectoryName(p));
-                    File.WriteAllText(p, Code, new UTF8Encoding(false));
-                }
+                if (p == null) return;
+                Directory.CreateDirectory(System.IO.Path.GetDirectoryName(p));
+                File.WriteAllText(p, Code, new UTF8Encoding(false));
             }
             catch { }
+        }
+
+        internal static void Toggle()
+        {
+            Current = Current == Lang.Zh ? Lang.En : (Current == Lang.En ? Lang.Ru : Lang.Zh);
+            Save();
         }
 
         // ---------- 翻译 ----------

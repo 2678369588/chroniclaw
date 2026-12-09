@@ -94,6 +94,8 @@ WorldBox 的作者 Maxim Karpenko 出生于俄罗斯，游戏原生支持俄语�
 
 游戏左侧「史钳」入口按钮下方有一个常驻的 **Language: ZH / EN / RU** 按钮（书页页眉也有一个），点击即按顺序循环切换，语言状态存于 `Chroniclaws/lang.txt`。按钮直接写出 "Language:" 字样并列出三个代码，任何语言的玩家都能一眼认出这是语言切换。
 
+**首次运行会跟随你的游戏语言**：Mod 读取游戏自身的本地化文本，判断是中文、俄文还是其他拉丁字母语言（一律按英文），直接把书页开成对应语言，不需要手动切。之后一律以你的手动选择为准，不会再自动改动。
+
 - 每种语言都覆盖全部界面文案、事件正文、月份、设置项、状态栏与导出文件。
 - **磁盘上的 `events.jsonl` 与卷册始终保持中文原文**，切换语言绝不改写任何历史记录。
 - 外文模式下窗口与面板自动加宽，避免长文本溢出。
@@ -101,6 +103,8 @@ WorldBox 的作者 Maxim Karpenko 出生于俄罗斯，游戏原生支持俄语�
 WorldBox's creator Maxim Karpenko is Russian-born and the game natively supports Russian with a large Russian player base, so this mod ships with **Chinese / English / Russian**.
 
 A persistent **Language: ZH / EN / RU** button sits below the chronicle launcher on the left (and in the book header); clicking cycles the language, saved to `Chroniclaws/lang.txt`. The button spells out "Language:" next to the three codes, so players of any language can recognise it. Stored history is never rewritten, and panels auto-widen in foreign-language modes to prevent text overflow.
+
+**On first run the book opens in your game's own language.** The mod samples the game's localised text, decides between Chinese, Russian and other Latin-script languages (all mapped to English), and saves that choice. After that your manual selection always wins and is never overridden.
 
 ---
 
