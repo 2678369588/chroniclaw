@@ -1,10 +1,12 @@
-# Chroniclaw 史钳 · WorldBox 世界编年史 Mod
+# Chroniclaw · WorldBox 世界编年史 Mod
 
 > **这是游戏《WorldBox》（世界盒子）的 Mod，不是独立游戏。** 需要先拥有 WorldBox 本体并安装 NeoModLoader 才能使用。
 > **This is a mod for the game [WorldBox](https://store.steampowered.com/app/1206560/WorldBox/), not a standalone game.** It requires WorldBox and NeoModLoader.
 
-它把 WorldBox 世界里的变化写成一部可翻阅的中英双语编年史。
-It writes a WorldBox world's history into a browsable, bilingual (Chinese/English) chronicle book.
+它把 WorldBox 世界里的变化写成一部可翻阅的三语编年史。
+It writes a WorldBox world's history into a browsable trilingual chronicle book.
+
+**名称 / Name**：中文「史钳」· English "Chroniclaw" · Русский "Хроноклеш"
 
 ![WorldBox Mod](https://img.shields.io/badge/WorldBox-Mod-orange)
 ![Game Version](https://img.shields.io/badge/game-0.51.2-orange)
@@ -58,7 +60,7 @@ the camera to the recorded location.
 
 WorldBox 的作者 Maxim Karpenko 出生于俄罗斯，游戏原生支持俄语且俄语玩家众多，因此本 Mod 提供 **中文 / English / Русский** 三种语言。
 
-游戏左侧「史钳」入口按钮下方有一个常驻的 **ZH / EN / RU** 按钮（书页页眉右上角也有一个），点击即按顺序循环切换，语言状态存于 `Chroniclaws/lang.txt`。用国际通用语言代码标注，任何语言的玩家都能一眼认出。
+游戏左侧「史钳」入口按钮下方有一个常驻的 **Language: ZH / EN / RU** 按钮（书页页眉也有一个），点击即按顺序循环切换，语言状态存于 `Chroniclaws/lang.txt`。按钮直接写出 "Language:" 字样并列出三个代码，任何语言的玩家都能一眼认出这是语言切换。
 
 - 每种语言都覆盖全部界面文案、事件正文、月份、设置项、状态栏与导出文件。
 - **磁盘上的 `events.jsonl` 与卷册始终保持中文原文**，切换语言绝不改写任何历史记录。
@@ -66,7 +68,7 @@ WorldBox 的作者 Maxim Karpenko 出生于俄罗斯，游戏原生支持俄语�
 
 WorldBox's creator Maxim Karpenko is Russian-born and the game natively supports Russian with a large Russian player base, so this mod ships with **Chinese / English / Russian**.
 
-A persistent **ZH / EN / RU** button sits below the chronicle launcher on the left (and in the book header); clicking cycles the language, saved to `Chroniclaws/lang.txt`. Language codes are universal, so players of any language can find it. Stored history is never rewritten, and panels auto-widen in foreign-language modes to prevent text overflow.
+A persistent **Language: ZH / EN / RU** button sits below the chronicle launcher on the left (and in the book header); clicking cycles the language, saved to `Chroniclaws/lang.txt`. The button spells out "Language:" next to the three codes, so players of any language can recognise it. Stored history is never rewritten, and panels auto-widen in foreign-language modes to prevent text overflow.
 
 ---
 
