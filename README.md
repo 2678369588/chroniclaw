@@ -105,6 +105,26 @@ docs/              Design document and handover notes
 
 ---
 
+## AI 使用声明 / AI Disclosure
+
+本项目的**代码、文档与三语词表在 AI 辅助下完成**，界面图像素材（执笔蟹 `crab.png` / `crab_96.png` / `crab_small.png`、`icon.png`）为 **AI 生成**。
+
+| 内容 | AI 参与方式 |
+|---|---|
+| 代码（`Chroniclaw/*.cs`） | 由 AI 编码助手按作者的设计意图与逐条反馈编写；架构取舍、功能设计与验收标准由作者决定 |
+| 文档（README、INSTALL、设计文档） | AI 起草，作者审校 |
+| 多语言词表（中文 → 英文 / 俄文） | AI 生成，作者审阅 |
+| 界面图像（执笔蟹、图标） | AI 图像生成 |
+
+本项目未复制其他 mod 的代码或素材；仓库不含游戏本体二进制（`Assembly-CSharp.dll` 等），
+仅在编译期引用本机游戏程序集。与游戏的交互全部通过反射读取公开接口实现。
+
+> This project's **code, documentation and trilingual string tables were produced with AI assistance**, and the interface artwork (the crab sprites and the icon) is **AI-generated**.
+> Architecture, feature decisions and acceptance criteria were set by the author, who reviewed every result.
+> No code or assets were copied from other mods. The repository contains no game binaries; game assemblies are referenced only at build time, and all in-game interaction goes through reflection over public members.
+
+---
+
 ## 环境 / Environment
 
 WorldBox 0.51.2 / Unity 2022.3.60f1 / NeoModLoader

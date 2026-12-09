@@ -2,7 +2,7 @@
   "name": "Chroniclaw · World Chronicle 世界编年史",
   "author": "2678369588",
   "version": "0.2.0",
-  "description": "A code mod that records a world's history as a browsable chronicle in Chinese / English / Russian: kingdoms rising and falling, successions, wars, cities born and destroyed, disasters and divine acts, kept in volumes with structured events, full-text search, a gazetteer and export. / 把世界变迁写成一部可翻阅的三语编年史：王国兴亡、王位更替、战争起止、城市生死、灾难与神迹，按时间成书，可搜索、可导出、崩溃不丢。",
+  "description": "A code mod that records a world's history as a browsable chronicle in Chinese / English / Russian: kingdoms rising and falling, successions, wars, cities born and destroyed, disasters and divine acts, kept in volumes with structured events, full-text search, a gazetteer and export. Code written with AI assistance under the author's direction. / 把世界变迁写成一部可翻阅的三语编年史：王国兴亡、王位更替、战争起止、城市生死、灾难与神迹，按时间成书，可搜索、可导出、崩溃不丢。代码在作者指导下由 AI 辅助编写。",
   "RepoUrl": "https://github.com/2678369588/chroniclaw",
   "iconPath": "icon.png"
 }
